@@ -1,26 +1,33 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout from "./layouts/Layout";
+import HomePage from "./pages/homepage/HomePage";
+import LandingPage from "./pages/landingpage/LandingPage";
+import DetailPage from "./pages/detailpage/DetailPage";
+import CartPage from "./pages/cartpage/CartPage";
+import Coupons from "./pages/coupons/Coupons";
+import PaymentOptions from "./pages/paymentoptions/PaymentOptions";
+import ListPage from "./pages/listPage/ListPage";
+import CategoryList from "./pages/categorylist/CategoryList";
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <BrowserRouter>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/HomePage" element={<HomePage />} />
+            <Route path="/DetailPage" element={<DetailPage />} />
+            <Route path="/ListPage" element={<ListPage />} />
+            <Route path="/CategoryList" element={<CategoryList />} />
+            <Route path="/CartPage" element={<CartPage />} />
+            <Route path="/Coupons" element={<Coupons />} />
+            <Route path="/PaymentOptions" element={<PaymentOptions />} />
+          </Routes>
+        </Layout>
+      </BrowserRouter>
+    </>
   );
-}
+};
 
 export default App;
