@@ -1,0 +1,16 @@
+# Next.js build output
+.next/
+out/
+
+# OS files
+.DS_Store
+*.local
+*.pdf
+*.key
+*.pages
+*.numbers
+*.csv
+
+# Node modules
+node_modules/
+
