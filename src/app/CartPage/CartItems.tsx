@@ -1,454 +1,82 @@
+"use client";
+import React from "react";
+import { useCart } from "../../context/CartContext";
+
 const CartItems = () => {
+  const { cartItems, updateQuantity } = useCart();
+
+  if (cartItems.length === 0) {
+    return (
+      <div className="text-center py-5">
+        <i className="bi bi-cart-x fs-1 text-black-50 opacity-5"></i>
+        <p className="text-black-50 mt-2">Your cart is empty</p>
+        <a href="/HomePage" className="btn btn-primary btn-sm mt-3">Browse Restaurants</a>
+      </div>
+    );
+  }
+
+  const CartItemRow = ({ item, isMobile = false }: { item: any, isMobile?: boolean }) => (
+    <div className={`d-flex justify-content-between align-items-center mt-1 mb-4 ${isMobile ? '' : ''}`}>
+      <div className="lh-sm cart-items-truncate">
+        <b className=" text-black fw-bold text-sm">
+          <img
+            src={item.isVeg ? "/assets/img/png/veg-logo.png" : "/assets/img/png/non-veg-logo.png"}
+            height={13}
+            alt=""
+            className=" me-1"
+          />
+          {item.name}
+        </b>
+        {!isMobile && (
+          <div>
+            <span>
+              <b className=" text-black-50 fw-normal text-xs">
+                Quantity: {item.quantity}
+              </b>
+            </span>
+          </div>
+        )}
+      </div>
+      <div className={`d-flex align-items-center ${isMobile ? 'gap-2' : 'gap-3'}`}>
+        <div>
+          <div className="btn-group border-radius-xl border w-100" role="group">
+            <button
+              type="button"
+              className="btn-mini"
+              onClick={() => updateQuantity(item.id, item.quantity - 1)}
+            >
+              <span className="fs-6 fw-bolder text-black">-</span>
+            </button>
+            <button type="button" className="btn-mini w-40 disabled text-black fw-bold">
+              {item.quantity}
+            </button>
+            <button
+              type="button"
+              className="btn-mini"
+              onClick={() => updateQuantity(item.id, item.quantity + 1)}
+            >
+              <span className=" fs-6 fw-bolder text-black">+</span>
+            </button>
+          </div>
+        </div>
+        <div className=" lh-sm text-end">
+          <b className=" text-black fw-normal text-md">₹{item.price * item.quantity}</b>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <div className=" display-max">
-        <div className=" d-flex justify-content-between align-items-center mt-1 mb-4">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Paneer Lababdar
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Onion and Lemon,{" "}
-                  <b
-                    className=" text-black ms-1 cursor-pointer"
-                    data-bs-toggle="modal"
-                    data-bs-target="#addItemModal"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-3">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹199</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className=" d-flex justify-content-between align-items-center mt-3 mb-4">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Paneer Special Biryani
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Customize{" "}
-                  <b
-                    className=" text-black ms-1 cursor-pointer"
-                    data-bs-toggle="modal"
-                    data-bs-target="#addItemModal"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-3">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹189</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className=" d-flex justify-content-between align-items-center mt-3 mb-2">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/non-veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Chicken Tandoori
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Customize{" "}
-                  <b
-                    className=" text-black ms-1 cursor-pointer"
-                    data-bs-toggle="modal"
-                    data-bs-target="#addItemModal"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-3">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹199</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        {cartItems.map((item) => (
+          <CartItemRow key={item.id} item={item} />
+        ))}
       </div>
       <div className=" display-mini display-mob px-1">
-        <div className=" d-flex justify-content-between align-items-center mt-1 mb-4">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Paneer Lababdar
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Onion and Lemon,{" "}
-                  <b
-                    className=" text-black ms-1"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasBottom"
-                    aria-controls="offcanvasBottom"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-2">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹199</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className=" d-flex justify-content-between align-items-center mt-3 mb-4">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Paneer Tikka Kathi Roll
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Customize
-                  <b
-                    className=" text-black ms-1"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasBottom"
-                    aria-controls="offcanvasBottom"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-2">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹199</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className=" d-flex justify-content-between align-items-center mt-3 mb-4">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/non-veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Hyderbad Chicken Biryani
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Onion and Lemon,{" "}
-                  <b
-                    className=" text-black ms-1"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasBottom"
-                    aria-controls="offcanvasBottom"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-2">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹219</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className=" d-flex justify-content-between align-items-center mt-3 mb-4">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Paneer Special Biryani
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Customize{" "}
-                  <b
-                    className=" text-black ms-1"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasBottom"
-                    aria-controls="offcanvasBottom"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-2">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹189</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className=" d-flex justify-content-between align-items-center mt-3 mb-2">
-          <div className="lh-sm cart-items-truncate">
-            <b className=" text-black fw-bold text-sm">
-              <img
-                src="/assets/img/png/non-veg-logo.png"
-                height={13}
-                alt=""
-                className=" me-1"
-              />
-              Chicken Tandoori
-            </b>
-            <div>
-              <span>
-                {" "}
-                <b className=" text-black-50 fw-normal text-xs">
-                  Customize{" "}
-                  <b
-                    className=" text-black ms-1"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasBottom"
-                    aria-controls="offcanvasBottom"
-                  >
-                    Edit
-                    <i className="ri-arrow-drop-down-line text-md"></i>
-                  </b>
-                </b>
-              </span>
-            </div>
-          </div>
-          <div className=" d-flex align-items-center gap-2">
-            <div>
-              <div
-                className="btn-group border-radius-xl border w-100"
-                role="group"
-                aria-label="Basic example"
-              >
-                <button type="button" className="btn-mini">
-                  <span className="fs-6 fw-bolder text-black">-</span>
-                </button>
-                <button type="button" className="btn-mini w-40">
-                  1
-                </button>
-                <button type="button" className="btn-mini">
-                  <span className=" fs-6 fw-bolder text-black">+</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className=" lh-sm text-end">
-                <div>
-                  <b className=" text-black fw-normal text-md">₹199</b>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        {cartItems.map((item) => (
+          <CartItemRow key={item.id} item={item} isMobile={true} />
+        ))}
       </div>
     </>
   );

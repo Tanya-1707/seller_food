@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import Layout from "../layouts/Layout";
+import { CartProvider } from "../context/CartContext";
 
 export const metadata: Metadata = {
   title: "Salar Food Delivery",
@@ -29,9 +30,11 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
       </head>
       <body className="overflow-x-hidden">
-        <Layout>
-          {children}
-        </Layout>
+        <CartProvider>
+          <Layout>
+            {children}
+          </Layout>
+        </CartProvider>
 
         {/* Core Scripts */}
         <Script src="https://kit.fontawesome.com/42d5adcbca.js" strategy="afterInteractive" />

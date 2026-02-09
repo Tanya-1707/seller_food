@@ -1,3 +1,4 @@
+"use client";
 import OnlinePayment from "./OnlinePayment";
 import SalarIncentives from "./SalarIncentives";
 import Timeline from "./Timeline";

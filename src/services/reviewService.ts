@@ -30,5 +30,15 @@ export const reviewService = {
 
     getProductOverallRating: async (productId: string): Promise<{ averageRating: number, totalReviews: number }> => {
         return apiClient(`/reviews/product/${productId}/rating`);
+    },
+
+    submitReview: async (reviewData: FormData): Promise<Review> => {
+        return apiClient('/reviews', {
+            method: 'POST',
+            body: reviewData,
+            // Don't set Content-Type header manually when sending FormData, 
+            // the browser will do it with the correct boundary.
+            headers: {}
+        });
     }
 };

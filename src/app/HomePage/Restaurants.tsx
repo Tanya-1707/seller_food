@@ -10,8 +10,9 @@ const Restaurants = () => {
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
-        const data = await foodService.getProducts();
-        setRestaurants(data);
+        // const data = await foodService.getProducts();
+        // setRestaurants(data);
+        setRestaurants([]); // Temporary: API not available yet
       } catch (error) {
         console.error("Failed to fetch restaurants:", error);
       } finally {

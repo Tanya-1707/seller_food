@@ -34,4 +34,9 @@ export const foodService = {
     getProductById: async (id: string): Promise<Product> => {
         return apiClient(`/food-commerce/products/${id}`);
     },
+
+    getProductsWithDeals: async (page = 1, limit = 10): Promise<Product[]> => {
+        const response = await apiClient(`/e-commerce/products/with-deals?page=${page}&limit=${limit}`);
+        return response.data.data; // Adapting to the nested response structure
+    }
 };

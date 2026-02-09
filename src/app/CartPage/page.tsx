@@ -1,11 +1,19 @@
+"use client";
+import React from "react";
 import NewAddress from "../../components/address/NewAddress";
 import InsideNavbar from "../../components/navbar/InsideNavbar";
 import CouponCards from "../Coupons/CouponCards";
 import PaymentCoupons from "../Coupons/PaymentCoupons";
 import DetailAddItem from "../DetailPage/DetailAddItem";
 import CartItems from "./CartItems";
+import { useCart } from "../../context/CartContext";
 
 const CartPage = () => {
+  const { totalAmount, cartItems } = useCart();
+  const deliveryFee = cartItems.length > 0 ? 20 : 0;
+  const discount = cartItems.length > 0 ? 0 : 0; // Future: dynamic discounts
+  const toPay = totalAmount + deliveryFee - discount;
+
   return (
     <>
       <div className=" display-max">
@@ -57,78 +65,6 @@ const CartPage = () => {
                       </div>
                     </div>
                   </div>
-                  <div className=" d-flex justify-content-start align-items-center gap-2 mb-3 p-1">
-                    <div>
-                      <div className="form-check">
-                        <input
-                          className="form-check-input"
-                          type="checkbox"
-                          id=""
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <div className=" info-horizontal">
-                        <div className="icon icon-shape icon-md text-center">
-                          <img
-                            src="/assets/img/png/loc-2.png"
-                            height={45}
-                            alt=""
-                          />
-                        </div>
-                      </div>
-                    </div>
-                    <div className=" lh-1">
-                      <div>
-                        <b className=" text-black fw-light-bold text-xs">
-                          Office Address
-                        </b>
-                      </div>
-                      <div className=" mt-1">
-                        <b className=" text-black fw-normal text-xxs">
-                          6-8-778/A, KB Layout, Sanjeevai Nagar, Beside
-                          Padmavathi Park, Tirupati, <br /> Andhra Pradesh
-                          517501
-                        </b>
-                      </div>
-                    </div>
-                  </div>
-                  <div className=" d-flex justify-content-start align-items-center gap-2 mb-3 p-1">
-                    <div>
-                      <div className="form-check">
-                        <input
-                          className="form-check-input"
-                          type="checkbox"
-                          id=""
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <div className=" info-horizontal">
-                        <div className="icon icon-shape icon-md text-center">
-                          <img
-                            src="/assets/img/png/loc-3.png"
-                            height={45}
-                            alt=""
-                          />
-                        </div>
-                      </div>
-                    </div>
-                    <div className=" lh-1">
-                      <div>
-                        <b className=" text-black fw-light-bold text-xs">
-                          Home-2 Address
-                        </b>
-                      </div>
-                      <div className=" mt-1">
-                        <b className=" text-black fw-normal text-xxs">
-                          6-8-778/A, KB Layout, Sanjeevai Nagar, Beside
-                          Padmavathi Park, Tirupati, <br /> Andhra Pradesh
-                          517501
-                        </b>
-                      </div>
-                    </div>
-                  </div>
                 </div>
                 <div className=" mt-1 mb-2">
                   <b
@@ -164,55 +100,11 @@ const CartPage = () => {
                   <CartItems />
                 </div>
                 <div className=" mt-1 mb-2">
-                  <a href="/DetailPage" className="">
+                  <a href="/HomePage" className="">
                     <b className=" text-primary fw-bolder text-sm">
                       + Add more items
                     </b>{" "}
                   </a>
-                </div>
-                <div className=" mt-1 mb-2">
-                  <div className=" d-flex justify-content-start align-items-center gap-2">
-                    <div
-                      className=" cursor-pointer"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseNote"
-                      aria-expanded="true"
-                      aria-controls="collapseNote"
-                    >
-                      <span className="badge border">
-                        <b className=" text-black fw-normal text-xs">
-                          <i className="ri-file-list-3-line me-1"></i> Add a
-                          note to restaurant
-                        </b>
-                      </span>
-                    </div>
-                    <div>
-                      <a href="#">
-                        <span className="badge border">
-                          <b className=" text-black fw-normal text-xs">
-                            <i className="ri-restaurant-line me-1"></i> Don't
-                            send cutlery
-                          </b>
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                  <div
-                    id="collapseNote"
-                    className="accordion-collapse collapse mt-3"
-                    aria-labelledby="headingOne"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div className="accordion-body">
-                      <div className=" input-group border border-radius-lg input-group-outline">
-                        <textarea
-                          className=" form-control border-radius-lg ms-2"
-                          rows={3}
-                          placeholder="Type your special instructions here"
-                        ></textarea>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -251,66 +143,6 @@ const CartPage = () => {
                       </button>
                     </div>
                   </div>
-                  <hr className=" horizontal dark" />
-                  <div className=" p-1 d-flex justify-content-between align-items-center mb-2 mt-2">
-                    <div>
-                      <div className=" d-flex gap-2 align-items-start">
-                        <div>
-                          <span className="icon icon-shape icon-xs bg-primary shadow-dark text-center">
-                            <i className="ri-discount-percent-fill text-white fs-6"></i>
-                          </span>
-                        </div>
-                        <div className=" lh-sm">
-                          <b className=" text-black fw-light-bold text-sm letter-normal">
-                            Salar Ruby
-                          </b>
-                          <div>
-                            <b className=" text-black-50 fw-light text-xs">
-                              Available Coins -{" "}
-                              <b className=" text-black-50 fw-bold">1200</b>
-                            </b>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div>
-                      <button className=" btn btn-outline-success border-radius-lg btn-sm opacity-8">
-                        Applied
-                      </button>
-                    </div>
-                  </div>
-                  <hr className=" horizontal dark" />
-                  <div
-                    className=" p-1 d-flex justify-content-between align-items-center mb-2 mt-2 cursor-pointer"
-                    data-bs-toggle="modal"
-                    data-bs-target="#exampleModal"
-                  >
-                    <div>
-                      <div className=" d-flex gap-2 align-items-start">
-                        <div>
-                          <span className="icon icon-shape icon-xs bg-primary shadow-dark text-center">
-                            <i className="ri-discount-percent-fill text-white fs-6"></i>
-                          </span>
-                        </div>
-                        <div className=" lh-1">
-                          <b className=" text-black fw-light-bold text-sm letter-normal">
-                            View all coupons
-                          </b>
-                          <div>
-                            <b className=" text-black-50 fw-light text-xs">
-                              Save <b className=" text-black">₹150</b> on this
-                              order
-                            </b>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className=" pe-2">
-                      <span>
-                        <i className="bi bi-chevron-right text-md"></i>
-                      </span>
-                    </div>
-                  </div>
                 </div>
               </div>
               <div className=" card p-3">
@@ -321,56 +153,7 @@ const CartPage = () => {
                     </b>
                   </div>
                   <div>
-                    <b className=" text-black fw-bold text-sm">₹1200</b>
-                  </div>
-                </div>
-                <hr className=" horizontal dark" />
-                <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                  <div>
-                    <b className=" text-black fw-light-bold text-sm text-decoration-underline-dotted">
-                      Shopping Voucher
-                    </b>
-                  </div>
-                  <div>
-                    <b className=" text-success fw-bold text-sm">- ₹300</b>
-                  </div>
-                </div>
-                <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                  <div className=" lh-sm">
-                    <b className=" text-black fw-light-bold text-sm text-decoration-underline-dotted">
-                      Salar Ruby - 100
-                    </b>
-                    <div>
-                      <b className=" text-black-50 fw-normal text-xs">
-                        Enjoy Discounted Offers!
-                      </b>
-                    </div>
-                  </div>
-                  <div>
-                    <b className=" text-success fw-bold text-sm">- ₹100</b>
-                  </div>
-                </div>
-                <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                  <div>
-                    <b className=" text-black-50 fw-light-bold text-sm">
-                      <b className=" text-black">Salar Code Applied</b>{" "}
-                      <b className=" fw-normal">(SNM363537GH)</b>{" "}
-                      <i className="bi bi-info-circle-fill text-xs text-black-50"></i>
-                    </b>
-                  </div>
-                  <div>
-                    <b className=" text-success fw-bold text-sm">- ₹100</b>
-                  </div>
-                </div>
-                <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                  <div>
-                    <b className=" text-black fw-light-bold text-sm text-decoration-underline-dotted">
-                      Item Discount{" "}
-                      <i className="bi bi-info-circle-fill text-xs text-black-50"></i>
-                    </b>
-                  </div>
-                  <div>
-                    <b className=" text-success fw-bold text-sm">- ₹300</b>
+                    <b className=" text-black fw-bold text-sm">₹{totalAmount}</b>
                   </div>
                 </div>
                 <hr className=" horizontal dark" />
@@ -386,7 +169,7 @@ const CartPage = () => {
                     </div>
                   </div>
                   <div>
-                    <b className=" text-black fw-bold text-sm">₹20</b>
+                    <b className=" text-black fw-bold text-sm">₹{deliveryFee}</b>
                   </div>
                 </div>
                 <hr className=" horizontal dark" />
@@ -395,13 +178,13 @@ const CartPage = () => {
                     <b className=" text-black fw-bold text-md">To Pay</b>
                   </div>
                   <div>
-                    <b className=" text-black fw-bolder text-md">₹730</b>
+                    <b className=" text-black fw-bolder text-md">₹{toPay}</b>
                   </div>
                 </div>
               </div>
               <div className=" mt-3 text-center">
                 <a href="/PaymentOptions">
-                  <button className=" btn btn-lg btn-dark w-90">
+                  <button className=" btn btn-lg btn-dark w-90" disabled={cartItems.length === 0}>
                     Place Order
                   </button>
                 </a>
@@ -414,7 +197,7 @@ const CartPage = () => {
         <div className=" position-fixed border-bottom w-100 px-2 shadow p-3 z-index-2 bg-white">
           <div className=" d-flex justify-content-between align-items-center gap-2">
             <div>
-              <a href="/DetailPage">
+              <a href="/HomePage">
                 <div className="icon icon-shape bg-light border-radius-section text-center">
                   <i className="ri-arrow-left-line text-black fs-4 me-1 opacity-7"></i>
                 </div>
@@ -423,33 +206,13 @@ const CartPage = () => {
             <div className=" text-start w-100 lh-sm">
               <div>
                 <b className=" text-black-50 fw-bold text-xs">
-                  Chillies Restaurant
+                  Checkout
                 </b>
               </div>
               <div>
-                <div className=" d-flex justify-content-start align-items-center gap-1">
-                  <div>
-                    <b className=" text-black fw-bold text-xs text-nowrap">
-                      30-35 mins to Home
-                    </b>{" "}
-                  </div>
-                  <span className=" opacity-2 fs-6">|</span>
-                  <div>
-                    <b className=" text-black-50 fw-normal text-xxs ">
-                      6-8/A Kb Layout
-                    </b>{" "}
-                  </div>
-                  <div>
-                    <i className="bi bi-chevron-down text-black text-xs"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className=" d-flex justify-content-center align-items-center gap-3">
-              <div>
-                <div className="icon icon-shape bg-light border-radius-section text-center">
-                  <i className="ri-share-2-fill text-black fs-5 opacity-7"></i>
-                </div>
+                <b className=" text-black fw-bold text-xs text-nowrap">
+                  Step 1 of 2
+                </b>{" "}
               </div>
             </div>
           </div>
@@ -458,148 +221,10 @@ const CartPage = () => {
           <div className=" card p-3 border-0 mb-3">
             <CartItems />
             <div className=" mt-1 mb-2">
-              <a href="/DetailPage">
+              <a href="/HomePage">
                 <b className=" text-primary fw-bolder text-sm">
                   + Add more items
                 </b>{" "}
-              </a>
-            </div>
-            <div className=" mt-1 mb-2">
-              <div className=" d-flex justify-content-start align-items-center gap-2">
-                <div
-                  className=""
-                  data-bs-toggle="collapse"
-                  data-bs-target="#collapseNote"
-                  aria-expanded="true"
-                  aria-controls="collapseNote"
-                >
-                  <span className="badge border">
-                    <b className=" text-black fw-normal text-xs">
-                      <i className="ri-file-list-3-line me-1"></i> Add a note to
-                      restaurant
-                    </b>
-                  </span>
-                </div>
-                <div>
-                  <a href="#">
-                    <span className="badge border">
-                      <b className=" text-black fw-normal text-xs">
-                        <i className="ri-restaurant-line me-1"></i> Don't send
-                        cutlery
-                      </b>
-                    </span>
-                  </a>
-                </div>
-              </div>
-              <div
-                id="collapseNote"
-                className="accordion-collapse collapse mt-3"
-                aria-labelledby="headingOne"
-                data-bs-parent="#accordionExample"
-              >
-                <div className="accordion-body">
-                  <div className=" input-group border border-radius-lg input-group-outline">
-                    <textarea
-                      className=" form-control border-radius-lg ms-2"
-                      rows={3}
-                      placeholder="Type your special instructions here"
-                    ></textarea>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className=" card shadow-blur mt-2 border-radius-2xl px-1 mb-3">
-            <div className=" p-2">
-              <b className=" text-black-50 text-uppercase text-xs fw-bolder letter-spacing-2 ms-2">
-                Savings Corner
-              </b>
-              <div className=" p-1 d-flex justify-content-between align-items-center mb-2 mt-2">
-                <div>
-                  <div className=" d-flex gap-2 align-items-start">
-                    <div>
-                      <span className="icon icon-shape icon-xs bg-primary shadow-dark text-center">
-                        <i className="ri-discount-percent-fill text-white fs-6"></i>
-                      </span>
-                    </div>
-                    <div className=" lh-sm">
-                      <b className=" text-black fw-light-bold text-sm letter-normal">
-                        Salar Shopping Voucher
-                      </b>
-                      <div>
-                        <b className=" text-black-50 fw-light text-xs">
-                          Available Amount -{" "}
-                          <b className=" text-black-50 fw-bold">
-                            <sup>₹</sup>12,000
-                          </b>
-                        </b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <button className=" btn btn-outline-dark border-radius-lg btn-sm opacity-8">
-                    Apply
-                  </button>
-                </div>
-              </div>
-              <hr className=" horizontal dark" />
-              <div className=" p-1 d-flex justify-content-between align-items-center mb-2 mt-2">
-                <div>
-                  <div className=" d-flex gap-2 align-items-start">
-                    <div>
-                      <span className="icon icon-shape icon-xs bg-primary shadow-dark text-center">
-                        <i className="ri-discount-percent-fill text-white fs-6"></i>
-                      </span>
-                    </div>
-                    <div className=" lh-sm">
-                      <b className=" text-black fw-light-bold text-sm letter-normal">
-                        Salar Ruby
-                      </b>
-                      <div>
-                        <b className=" text-black-50 fw-light text-xs">
-                          Available Coins -{" "}
-                          <b className=" text-black-50 fw-bold">1200</b>
-                        </b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <button className=" btn btn-outline-success border-radius-lg btn-sm opacity-8">
-                    Applied
-                  </button>
-                </div>
-              </div>
-              <hr className=" horizontal dark" />
-              <a href="/Coupons">
-                <div className=" p-1 d-flex justify-content-between align-items-center mb-2 mt-2">
-                  <div>
-                    <div className=" d-flex gap-2 align-items-start">
-                      <div>
-                        <span className="icon icon-shape icon-xs bg-primary shadow-dark text-center">
-                          <i className="ri-discount-percent-fill text-white fs-6"></i>
-                        </span>
-                      </div>
-                      <div className=" lh-1">
-                        <b className=" text-black fw-light-bold text-sm letter-normal">
-                          View all coupons
-                        </b>
-                        <div>
-                          <b className=" text-black-50 fw-light text-xs">
-                            Save <b className=" text-black">₹150</b> on this
-                            order
-                          </b>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className=" pe-2">
-                    <span>
-                      <i className="bi bi-chevron-right text-md"></i>
-                    </span>
-                  </div>
-                </div>
               </a>
             </div>
           </div>
@@ -616,8 +241,8 @@ const CartPage = () => {
                       aria-expanded="true"
                       aria-controls="collapsePayDetails"
                     >
-                      <div className=" mb-1 mt-2">
-                        <div className=" d-flex justify-content-between align-items-center">
+                      <div className=" mb-1 mt-2 w-100">
+                        <div className=" d-flex justify-content-between align-items-center w-100">
                           <div>
                             <div className=" d-flex gap-2 align-items-start">
                               <div>
@@ -628,17 +253,13 @@ const CartPage = () => {
                               <div className=" lh-1">
                                 <b className=" text-black fw-bolder text-sm letter-normal">
                                   To Pay &nbsp;
-                                  <b className=" text-black-50 fw-light-bold text-decoration-line-through">
-                                    ₹1200
-                                  </b>
-                                  &nbsp;
                                   <b className=" text-black fw-light-bold">
-                                    ₹700
+                                    ₹{toPay}
                                   </b>
                                 </b>
                                 <div>
                                   <b className=" text-success fw-light-bold text-xs">
-                                    ₹500 saved on the total{" "}
+                                    Delivery fee applied
                                   </b>
                                 </div>
                               </div>
@@ -665,50 +286,7 @@ const CartPage = () => {
                           </b>
                         </div>
                         <div>
-                          <b className=" text-black fw-bold text-sm">₹1200</b>
-                        </div>
-                      </div>
-                      <hr className=" horizontal dark" />
-                      <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                        <div>
-                          <b className=" text-black fw-light-bold text-sm text-decoration-underline-dotted">
-                            Shopping Voucher
-                          </b>
-                        </div>
-                        <div>
-                          <b className=" text-success fw-bold text-sm">
-                            - ₹300
-                          </b>
-                        </div>
-                      </div>
-                      <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                        <div className=" lh-sm">
-                          <b className=" text-black fw-light-bold text-sm text-decoration-underline-dotted">
-                            Salar Ruby - 100
-                          </b>
-                          <div>
-                            <b className=" text-black-50 fw-normal text-xs">
-                              Enjoy Discounted Offers!
-                            </b>
-                          </div>
-                        </div>
-                        <div>
-                          <b className=" text-success fw-bold text-sm">
-                            - ₹100
-                          </b>
-                        </div>
-                      </div>
-                      <div className=" d-flex justify-content-between align-items-start p-1 mt-n2 px-2 mb-2">
-                        <div>
-                          <b className=" text-black-50 fw-light-bold text-sm">
-                            <b className=" text-black">Salar Code Applied</b>{" "}
-                            <b className=" fw-normal">(SNM363537GH)</b>
-                          </b>
-                        </div>
-                        <div>
-                          <b className=" text-success fw-bold text-sm">
-                            - ₹100
-                          </b>
+                          <b className=" text-black fw-bold text-sm">₹{totalAmount}</b>
                         </div>
                       </div>
                       <hr className=" horizontal dark" />
@@ -724,16 +302,7 @@ const CartPage = () => {
                           </div>
                         </div>
                         <div>
-                          <b className=" text-black fw-bold text-sm">₹20</b>
-                        </div>
-                      </div>
-                      <hr className=" horizontal dark" />
-                      <div className=" d-flex justify-content-between align-items-start p-1 mt-1 px-2 mb-2">
-                        <div className=" lh-sm">
-                          <b className=" text-black fw-bold text-md">To Pay</b>
-                        </div>
-                        <div>
-                          <b className=" text-black fw-bolder text-md">₹730</b>
+                          <b className=" text-black fw-bold text-sm">₹{deliveryFee}</b>
                         </div>
                       </div>
                     </div>
@@ -746,30 +315,15 @@ const CartPage = () => {
         <nav className="navbar bootom-bar fixed-bottom navbar-light">
           <div className=" justify-content-center w-100 text-center align-items-center ">
             <div className="bg-white">
-              <div className=" d-flex justify-content-center align-items-center gap-4">
-                <a href="/PaymentOptions">
-                  <div className="w-100 text-start lh-sm text-nowrap">
-                    <div>
-                      <b className=" text-black text-xs fw-normal">
-                        <b className=" opacity-5">Pay Using </b>
-                        <i className="bi bi-chevron-up text-xxs text-black"></i>
-                      </b>
-                    </div>
-                    <div>
-                      <b className=" text-black text-sm fw-bold">
-                        Google Pay UPI
-                      </b>
-                    </div>
-                  </div>
-                </a>
+              <div className=" d-flex justify-content-center align-items-center gap-4 p-3">
                 <div className="w-100">
                   <a href="/PaymentOptions">
-                    <button className="fw-bolder w-100 btn btn-lg fs-6 btn-dark">
+                    <button className="fw-bolder w-100 btn btn-lg fs-6 btn-dark" disabled={cartItems.length === 0}>
                       <div className=" d-flex justify-content-between align-items-center gap-4">
                         <div className=" text-start">
                           <div>
                             <b className=" text-white fw-bold text-sm">
-                              ₹249.25
+                              ₹{toPay}
                             </b>
                           </div>
                           <div>

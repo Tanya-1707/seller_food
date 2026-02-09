@@ -85,9 +85,9 @@ const DetailPageHeader = ({ product }: Props) => {
                     <b className="text-black text-2xl">{product?.name || "Product Name"}</b>
                     <div>
                       <b className=" text-black-50 text-sm fw-light">
-                        {product?.description?.split(',').map((tag, idx) => (
-                          <React.Fragment key={idx}>
-                            {tag.trim()} {idx < (product?.description?.split(',').length || 0) - 1 && <b className=" text-black-50">&#x2022;</b>}
+                        {product?.description?.split(',').map((headerTag, headerIdx) => (
+                          <React.Fragment key={headerIdx}>
+                            {headerTag.trim()} {headerIdx < (product?.description?.split(',').length || 0) - 1 && <b className=" text-black-50">&#x2022;</b>}
                           </React.Fragment>
                         )) || "Fast Food"}
                       </b>

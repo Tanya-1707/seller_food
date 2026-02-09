@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { foodService, Product } from "../../services/foodService";
+import { useCart } from "../../context/CartContext";
 
 interface Props {
   product: Product | null;
@@ -9,6 +10,7 @@ interface Props {
 const DetailProducts = ({ product }: Props) => {
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const { addToCart, updateQuantity, cartItems } = useCart();
 
   useEffect(() => {
     const fetchRelated = async () => {
@@ -17,7 +19,6 @@ const DetailProducts = ({ product }: Props) => {
         return;
       }
       try {
-        // Fetch products in the same category
         const data = await foodService.getProducts({ categoryId: product.category });
         setRelatedProducts(data.filter(p => p._id !== product._id));
       } catch (error) {
@@ -30,74 +31,105 @@ const DetailProducts = ({ product }: Props) => {
     fetchRelated();
   }, [product]);
 
-  const ProductCard = ({ p }: { p: Product }) => (
-    <div className=" w-100">
-      <div className="shadow-none mb-lg-0">
-        <div className="card-image">
-          <div className=" p-1 position-absolute w-100">
-            <div>
-              <span className=" badge bg-light-subtle fw-boldest text-capitalize text-black-50 px-2 text-xxs">
-                Menu Item
-              </span>
+  const ProductCard = ({ p }: { p: Product }) => {
+    const inCart = cartItems.find(item => item.id === p._id);
+
+    return (
+      <div className=" w-100">
+        <div className="shadow-none mb-lg-0">
+          <div className="card-image">
+            <div className=" p-1 position-absolute w-100">
+              <div>
+                <span className=" badge bg-light-subtle fw-boldest text-capitalize text-black-50 px-2 text-xxs">
+                  Menu Item
+                </span>
+              </div>
             </div>
-          </div>
-          <a href={`/DetailPage?id=${p._id}`}>
-            <div>
-              <img
-                className="detail-product"
-                src={p.image || "/assets/img/product-img/prod-1.jpg"}
-                alt={p.name}
-              />
-            </div>
-          </a>
-        </div>
-        <div className=" mt-1 mb-2">
-          <div className=" d-flex justify-content-between align-items-center px-1">
-            <div>
-              <b className=" text-black fw-bold text-sm">
+            <a href={`/DetailPage?id=${p._id}`}>
+              <div>
                 <img
-                  src={p.isVeg ? "/assets/img/png/veg-logo.png" : "/assets/img/png/non-veg-logo.png"}
-                  height={16}
-                  alt={p.isVeg ? "Veg" : "Non-Veg"}
-                  className=" me-1"
+                  className="detail-product"
+                  src={p.image || "/assets/img/product-img/prod-1.jpg"}
+                  alt={p.name}
                 />
-                {p.rating && p.rating > 4 ? "Best Seller" : "Popular"}
+              </div>
+            </a>
+          </div>
+          <div className=" mt-1 mb-2">
+            <div className=" d-flex justify-content-between align-items-center px-1">
+              <div>
+                <b className=" text-black fw-bold text-sm">
+                  <img
+                    src={p.isVeg ? "/assets/img/png/veg-logo.png" : "/assets/img/png/non-veg-logo.png"}
+                    height={16}
+                    alt={p.isVeg ? "Veg" : "Non-Veg"}
+                    className=" me-1"
+                  />
+                  {p.rating && p.rating > 4 ? "Best Seller" : "Popular"}
+                </b>
+              </div>
+              <div>
+                <span className=" badge badge-sm text-white bg-gradient-success border fw-bolder">
+                  <i className="bi bi-star-fill text-white opacity-9"></i>{" "}
+                  {p.rating || "4.0"}
+                </span>
+              </div>
+            </div>
+            <div className=" ms-1">
+              <b className=" text-black fw-bolder">
+                {p.name}
               </b>
             </div>
-            <div>
-              <span className=" badge badge-sm text-white bg-gradient-success border fw-bolder">
-                <i className="bi bi-star-fill text-white opacity-9"></i>{" "}
-                {p.rating || "4.0"}
-              </span>
-            </div>
-          </div>
-          <div className=" ms-1">
-            <b className=" text-black fw-bolder">
-              {p.name}
-            </b>
-          </div>
-          <div className=" d-flex justify-content-between align-items-end px-2 mt-2">
-            <div>
-              <b className=" text-black fw-bolder tetx-md">
-                <sup>₹</sup>{p.price}
-              </b>
-            </div>
-            <div>
-              <div className=" text-end">
-                <button
-                  className="btn btn-yellow btn-sm w-100"
-                  data-bs-toggle="modal"
-                  data-bs-target="#addItemModal"
-                >
-                  Add
-                </button>
+            <div className=" d-flex justify-content-between align-items-end px-2 mt-2">
+              <div>
+                <b className=" text-black fw-bolder tetx-md">
+                  <sup>₹</sup>{p.price}
+                </b>
+              </div>
+              <div>
+                <div className=" text-end">
+                  {inCart ? (
+                    <div className="btn-group border-radius-xl border" role="group">
+                      <button
+                        type="button"
+                        className="btn-mini btn btn-sm px-2 py-0"
+                        onClick={() => updateQuantity(p._id, inCart.quantity - 1)}
+                      >
+                        <span className="fs-6 fw-bolder text-black">-</span>
+                      </button>
+                      <button type="button" className="btn-mini btn btn-sm px-3 py-0 disabled text-black fw-bold">
+                        {inCart.quantity}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-mini btn btn-sm px-2 py-0"
+                        onClick={() => updateQuantity(p._id, inCart.quantity + 1)}
+                      >
+                        <span className=" fs-6 fw-bolder text-black">+</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      className="btn btn-yellow btn-sm w-100"
+                      onClick={() => addToCart({
+                        id: p._id,
+                        name: p.name,
+                        price: p.price,
+                        image: p.image || "/assets/img/product-img/prod-1.jpg",
+                        isVeg: p.isVeg
+                      })}
+                    >
+                      Add
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   if (loading) return null;
 
@@ -105,13 +137,11 @@ const DetailProducts = ({ product }: Props) => {
     <>
       <div className=" display-max">
         <div className="row">
-          {/* Show current product first if it's the main focus */}
           {product && (
             <div className="col-md-3 mb-4">
               <ProductCard p={product} />
             </div>
           )}
-          {/* Show related products (Menu) */}
           {relatedProducts.map((p) => (
             <div className="col-md-3 mb-4" key={p._id}>
               <ProductCard p={p} />

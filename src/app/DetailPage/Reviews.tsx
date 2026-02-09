@@ -2,56 +2,59 @@ import React from "react";
 import { Review, RatingDistribution } from "../../services/reviewService";
 import { Product } from "../../services/foodService";
 
+import ReviewForm from "./ReviewForm";
+
 interface Props {
   reviews: Review[];
   distribution: RatingDistribution[];
   product: Product | null;
+  onReviewSuccess?: () => void;
 }
 
-const Reviews = ({ reviews, distribution, product }: Props) => {
-  const averageRating = product?.rating || 0;
-
-  const ReviewItem = ({ review }: { review: Review }) => (
-    <div className=" w-80">
-      <div className=" mb-4">
-        <div className=" d-flex justify-content-start align-items-center gap-2">
-          <div className="avatar avatar-lg rounded-circle bg-gray-200">
-            <img src="/assets/img/bruce-mars.jpg" alt="" />
-          </div>
-          <div className=" lh-1">
-            <b className=" text-black fw-normal fs-5">User</b>
-            <div>
-              <a href=".">
-                <b className=" text-black fw-normal text-xxs">
-                  Verified Customer
-                </b>
-              </a>
-            </div>
+const ReviewItem = ({ review }: { review: Review }) => (
+  <div className=" w-80">
+    <div className=" mb-4">
+      <div className=" d-flex justify-content-start align-items-center gap-2">
+        <div className="avatar avatar-lg rounded-circle bg-gray-200">
+          <img src="/assets/img/bruce-mars.jpg" alt="" />
+        </div>
+        <div className=" lh-1">
+          <b className=" text-black fw-normal fs-5">User</b>
+          <div>
+            <a href=".">
+              <b className=" text-black fw-normal text-xxs">
+                Verified Customer
+              </b>
+            </a>
           </div>
         </div>
-        <div className=" align-items-center">
-          {[...Array(5)].map((_, i) => (
-            <i key={i} className={`bi bi-star-fill ${i < review.rating ? 'text-success' : 'text-gray-300'} text-xxs me-1`}></i>
-          ))}
-          <b className=" text-xs ms-1 text-black-50 fw-normal">
-            - {new Date(review.createdAt).toLocaleDateString()}
-          </b>
-        </div>
-        <div className=" mt-2">
-          <p className=" text-sm text-black fw-normal">
-            {review.description}
-          </p>
-        </div>
-        {review.images && review.images.length > 0 && (
-          <div className="d-flex gap-2 mt-2">
-            {review.images.map((img, idx) => (
-              <img key={idx} src={img} alt="Review" className="rounded-lg shadow-sm" height={60} width={60} style={{ objectFit: 'cover' }} />
-            ))}
-          </div>
-        )}
       </div>
+      <div className=" align-items-center">
+        {[...Array(5)].map((_, starIndex) => (
+          <i key={starIndex} className={`bi bi-star-fill ${starIndex < review.rating ? 'text-success' : 'text-gray-300'} text-xxs me-1`}></i>
+        ))}
+        <b className=" text-xs ms-1 text-black-50 fw-normal">
+          - {new Date(review.createdAt).toLocaleDateString()}
+        </b>
+      </div>
+      <div className=" mt-2">
+        <p className=" text-sm text-black fw-normal">
+          {review.description}
+        </p>
+      </div>
+      {review.images && review.images.length > 0 && (
+        <div className="d-flex gap-2 mt-2">
+          {review.images.map((imgSrc, imgIdx) => (
+            <img key={imgIdx} src={imgSrc} alt="Review" className="rounded-lg shadow-sm" height={60} width={60} style={{ objectFit: 'cover' }} />
+          ))}
+        </div>
+      )}
     </div>
-  );
+  </div>
+);
+
+const Reviews = ({ reviews, distribution, product, onReviewSuccess }: Props) => {
+  const averageRating = product?.rating || 0;
 
   return (
     <>
@@ -87,20 +90,24 @@ const Reviews = ({ reviews, distribution, product }: Props) => {
           {/* Rating Distribution */}
           <div className="row mt-4 justify-content-center">
             <div className="col-md-6">
-              {distribution.map((item) => (
-                <div key={item.rating} className="d-flex align-items-center mb-1">
-                  <span className="text-sm me-2" style={{ width: '20px' }}>{item.rating}</span>
+              {Array.isArray(distribution) && distribution.map((distItem) => (
+                <div key={distItem.rating} className="d-flex align-items-center mb-1">
+                  <span className="text-sm me-2" style={{ width: '20px' }}>{distItem.rating}</span>
                   <div className="progress w-100" style={{ height: '8px' }}>
-                    <div className="progress-bar bg-success" role="progressbar" style={{ width: `${item.percentage}%` }}></div>
+                    <div className="progress-bar bg-success" role="progressbar" style={{ width: `${distItem.percentage}%` }}></div>
                   </div>
-                  <span className="text-sm ms-2" style={{ width: '40px' }}>{item.percentage}%</span>
+                  <span className="text-sm ms-2" style={{ width: '40px' }}>{distItem.percentage}%</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className=" mt-3 text-end">
-            <button className=" time btn btn-md border fs-6 text-black">
+            <button
+              className=" time btn btn-md border fs-6 text-black"
+              data-bs-toggle="modal"
+              data-bs-target="#reviewFormModal"
+            >
               Write a Review
             </button>
           </div>
@@ -173,8 +180,8 @@ const Reviews = ({ reviews, distribution, product }: Props) => {
                 </div>
               </div>
               <div className=" align-items-center mt-1">
-                {[...Array(5)].map((_, i) => (
-                  <i key={i} className={`bi bi-star-fill ${i < review.rating ? 'text-success' : 'text-gray-300'} text-xxs me-1`}></i>
+                {[...Array(5)].map((_, mobStarIdx) => (
+                  <i key={mobStarIdx} className={`bi bi-star-fill ${mobStarIdx < review.rating ? 'text-success' : 'text-gray-300'} text-xxs me-1`}></i>
                 ))}
                 <b className=" text-xs ms-1 text-black-50 fw-normal">
                   - {new Date(review.createdAt).toLocaleDateString()}
@@ -194,6 +201,11 @@ const Reviews = ({ reviews, distribution, product }: Props) => {
           )}
         </div>
       </div>
+      <ReviewForm
+        productId={product?._id || ""}
+        sellerId={product?.seller?._id || "65bdb06f85e4a5001bd6a47b"}
+        onSuccess={onReviewSuccess}
+      />
     </>
   );
 };
